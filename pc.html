@@ -3000,6 +3000,75 @@
           resultPublic: false,
           createdAt: t3, updatedAt: t4, createdBy: "社区管理员", publishAt: t3
         },
+        {
+          id: "top_009",
+          title: "幸福社区垃圾分类投放点调整讨论",
+          type: "discuss",
+          content: "部分楼栋反映现有分类投放点距离远、晚间照明不足。社区拟在2号、5号楼北侧增设投放点，并调整清运频次。请居民就选址、开放时段、是否加装监控发表意见。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
+          options: [],
+          startAt: atDayISO(-4), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-4), voteStart: null, voteEnd: atDayISO(180, 23, 59, 59),
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
+        },
+        {
+          id: "top_010",
+          title: "幸福社区充电桩增建位置讨论",
+          type: "discuss",
+          content: "地下车库充电排队较长。社区拟利用地面闲置车位增设公共充电桩6个，费用由公共收益与街道补贴分担。请居民讨论选址与收费方式。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
+          options: [],
+          startAt: atDayISO(-6), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-6), voteStart: null, voteEnd: atDayISO(180, 23, 59, 59),
+          createdAt: t3, updatedAt: t4, createdBy: "社区管理员", publishAt: t3
+        },
+        {
+          id: "top_011",
+          title: "幸福社区门禁系统升级方案表决",
+          type: "vote",
+          content: "现有门禁刷卡故障率偏高。社区拟升级为人脸+门禁卡双通道，费用由公共收益列支。请业主表决。演示账号尚未投票。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
+          options: [{ id: "opt_a", label: "同意升级" }, { id: "opt_b", label: "暂缓升级" }, { id: "opt_c", label: "弃权" }],
+          startAt: atDayISO(-3), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-3), voteStart: atDayISO(-3), voteEnd: atDayISO(180, 23, 59, 59),
+          resultPublic: true,
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
+        },
+        {
+          id: "top_012",
+          title: "幸福社区楼道广告位招租表决",
+          type: "vote",
+          content: "拟在1—6号楼电梯厅设置公益与商业广告位，租金纳入公共收益。请业主表决是否同意招租及用途限制。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
+          options: [{ id: "opt_a", label: "同意招租" }, { id: "opt_b", label: "仅允许公益广告" }, { id: "opt_c", label: "不同意" }],
+          startAt: atDayISO(-2), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-2), voteStart: atDayISO(-2), voteEnd: atDayISO(180, 23, 59, 59),
+          resultPublic: true,
+          createdAt: t5, updatedAt: t5, createdBy: "社区管理员", publishAt: t5
+        },
+        {
+          id: "top_013",
+          title: "民丰社区儿童游乐设施开放时间讨论",
+          type: "discuss",
+          content: "小游园滑梯、秋千拟明确开放时段，减少夜间噪声。请居民讨论工作日与周末分别开放至几点。",
+          orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published",
+          options: [],
+          startAt: atDayISO(-5), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-5), voteStart: null, voteEnd: atDayISO(180, 23, 59, 59),
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
+        },
+        {
+          id: "top_014",
+          title: "民丰社区电动车入户充电整治表决",
+          type: "vote",
+          content: "为消除消防隐患，拟禁止电动车入户充电，并在车棚增设充电插座。请居民表决。",
+          orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published",
+          options: [{ id: "opt_a", label: "同意整治并增设车棚充电" }, { id: "opt_b", label: "仅禁止入户、暂不增设" }, { id: "opt_c", label: "暂缓" }],
+          startAt: atDayISO(-3), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-3), voteStart: atDayISO(-3), voteEnd: atDayISO(180, 23, 59, 59),
+          resultPublic: true,
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
+        },
       ];
 
       const topicComments = [
@@ -3011,6 +3080,9 @@
         { id: "tcm_006", topicId: "top_007", userId: "res_001", userName: "陈浩然", content: "家里有老人，同意加装，但希望费用分摊方案再公示一轮。", orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "active", createdAt: t3, updatedAt: t3 },
         { id: "tcm_007", topicId: "top_007", userId: "res_002", userName: "林晓雯", content: "低层采光会受影响，建议同步明确补偿或减免细则后再表决。", orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "active", createdAt: t4, updatedAt: t4 },
         { id: "tcm_008", topicId: "top_008", userId: "res_003", userName: "周建国", content: "冬天确实偏暗，延时一小时可以接受，注意控制公共支出。", orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "active", createdAt: t4, updatedAt: t4 },
+        { id: "tcm_009", topicId: "top_009", userId: "res_002", userName: "林晓雯", content: "2号楼北侧可以，晚间一定要有灯，不然投放不安全。", orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "active", createdAt: t4, updatedAt: t4 },
+        { id: "tcm_010", topicId: "top_010", userId: "res_002", userName: "林晓雯", content: "赞成增建，建议错峰收费，避免长期占位。", orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "active", createdAt: t4, updatedAt: t4 },
+        { id: "tcm_011", topicId: "top_013", userId: "res_003", userName: "周建国", content: "工作日建议20点关闭，周末可延至21点。", orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "active", createdAt: t4, updatedAt: t4 },
       ];
 
       const topicVotes = [
@@ -3755,7 +3827,7 @@
 
     function ensureSeed(forceReset) {
       const meta = storageGet(KEYS.meta);
-      if (forceReset || !meta || meta.version !== 45) {
+      if (forceReset || !meta || meta.version !== 46) {
         const seed = buildSeed();
         // Explicit mapping: seed property → KEYS storage key
         storageSet(KEYS.orgs, seed.orgs);
@@ -3788,7 +3860,7 @@
         storageSet(KEYS.baseConsult, seed.baseConsult);
         storageSet(KEYS.baseLists, seed.baseLists);
         storageSet(KEYS.baseTeams, seed.baseTeams);
-        storageSet(KEYS.meta, { version: 45, seededAt: nowISO() });
+        storageSet(KEYS.meta, { version: 46, seededAt: nowISO() });
         storageSet(KEYS.pcSession, {
           orgId: "org_city",
           userName: "市级管理员",
