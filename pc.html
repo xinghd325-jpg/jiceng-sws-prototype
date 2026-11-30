@@ -10939,19 +10939,6 @@
               },
             },
             {
-              title: "跟进情况",
-              key: "followStatus",
-              width: "190px",
-              ellipsis: true,
-              render: function (r) {
-                const n = assistFollowEntries(r).length;
-                const latest = assistLatestFollow(r);
-                if (!latest) return clipCellHtml("", "暂无跟进");
-                const prefix = n > 1 ? "（" + n + "）" : "";
-                return clipCellHtml(prefix + latest);
-              },
-            },
-            {
               title: "效果评估",
               key: "effect",
               width: "100px",
