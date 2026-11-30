@@ -5653,24 +5653,24 @@
       return html;
     }
 
-    /** 三务公开列表数据：区县/街道可看下级村社，市级可看全市 */
-    function listAffairsForH5() {
+    /** 三务公开 / 议题：当前范围下辖村社已上架（村社账号按所属乡镇） */
+    function listVillageScopedForH5(key) {
       const session = getH5Session();
       if (!session) return [];
-      if (isH5CityWideView(session)) {
-        return getAll(KEYS.affairs).filter(function (r) {
-          return !r.deleted && r.status === "published";
-        });
-      }
-      const org = getOrg(session.orgId);
-      if (!org) return listForH5(KEYS.affairs);
-      if (org.level === "district" || org.level === "town") {
-        const ids = new Set(getOrgDescendants(session.orgId));
-        return getAll(KEYS.affairs).filter(function (r) {
-          return !r.deleted && r.status === "published" && ids.has(r.orgId);
-        });
-      }
-      return listForH5(KEYS.affairs);
+      const all = getAll(key).filter(function (r) {
+        return !r.deleted && isH5PublicContentStatus(r.status, key, r);
+      });
+      if (isH5CityWideView(session)) return all;
+      var scopeId = getVillagePageScopeId();
+      var villageIds = villageScopeOrgIds(scopeId);
+      return all.filter(function (r) {
+        return villageIds.indexOf(r.orgId) >= 0;
+      });
+    }
+
+    /** 三务公开列表数据：区县/街道可看下级村社，市级可看全市 */
+    function listAffairsForH5() {
+      return listVillageScopedForH5(KEYS.affairs);
     }
 
     /** 当前组织层级：city / district / town / village */
@@ -5680,15 +5680,24 @@
       return (org && org.level) || "city";
     }
 
+    /** 三务/议题页的范围组织：村社账号按所属乡镇收口，便于页面再选村社 */
+    function getVillagePageScopeId() {
+      var session = getH5Session() || {};
+      var org = getOrg(session.orgId);
+      if (!org) return session.orgId || "";
+      if (org.level === "village") return org.parentId || org.id;
+      return org.id;
+    }
+
     /**
-     * 可筛维度（按当前组织锁定上级）：
+     * 可筛维度（左上角不到村社，村社在本页下拉）：
      * - 市级：区县 + 乡镇 + 村社
-     * - 区县：乡镇 + 村社（区县锁定）
-     * - 乡镇：仅村社（区县/乡镇锁定）
-     * - 村社：无组织筛选（三级均锁定）
+     * - 区县：乡镇 + 村社
+     * - 乡镇 / 村社登录：仅村社（区县、乡镇锁定）
      */
     function getAffairsFilterAbility() {
       var level = getSessionOrgLevel();
+      if (level === "village") level = "town";
       return {
         level: level,
         canDistrict: level === "city",
@@ -5775,13 +5784,18 @@
 
       if (ability.canVillage && villageId !== "all") {
         var village = getOrg(villageId);
-        if (!village || village.level !== "village") {
+        var scopeId = getVillagePageScopeId();
+        var inScope =
+          village &&
+          village.level === "village" &&
+          (village.id === scopeId || isAncestorOrg(scopeId, village.id));
+        if (!inScope) {
           st.village = "all";
           villageId = "all";
         } else if (townId !== "all" && village.parentId !== townId) {
-          st.village = "all";
-          villageId = "all";
-        } else if (townId === "all" && ability.canTown) {
+          st.town = village.parentId || townId;
+          townId = st.town;
+        } else if (townId === "all") {
           st.town = village.parentId || "all";
           townId = st.town;
           var t2 = getOrg(townId);
@@ -5840,12 +5854,25 @@
       }
       if (ability.canVillage) {
         var villages = getAffairsFilterOrgsByLevel("village");
-        if (ability.canTown && townId && townId !== "all") {
-          villages = villages.filter(function (o) { return o.parentId === townId; });
-        } else if (ability.canDistrict && districtId && districtId !== "all") {
+        var scopeId = getVillagePageScopeId();
+        var scopeOrg = getOrg(scopeId);
+        if (townId && townId !== "all") {
+          villages = villages.filter(function (o) {
+            return o.parentId === townId;
+          });
+        } else if (districtId && districtId !== "all") {
           villages = villages.filter(function (o) {
             var t = getOrg(o.parentId);
             return t && t.parentId === districtId;
+          });
+        } else if (scopeOrg && scopeOrg.level === "town") {
+          villages = villages.filter(function (o) {
+            return o.parentId === scopeOrg.id;
+          });
+        } else if (scopeOrg && scopeOrg.level === "district") {
+          villages = villages.filter(function (o) {
+            var t = getOrg(o.parentId);
+            return t && t.parentId === scopeOrg.id;
           });
         }
         fields.push({
@@ -6464,7 +6491,7 @@
       // 仅状态 Tab：讨论中 / 表决中 / 已结束（无「全部」）
       let tab = getListFilter(route, "status", "discussing");
       if (["discussing", "voting", "closed"].indexOf(tab) < 0) tab = "discussing";
-      let list = sortByTimeDesc(listForH5(KEYS.topics), ["publishAt", "updatedAt", "createdAt"]);
+      let list = sortByTimeDesc(listVillageScopedForH5(KEYS.topics), ["publishAt", "updatedAt", "createdAt"]);
       list = list.filter(function (t) {
         return affairsMatchOrgFilter(t, districtId, townId, villageId);
       });
