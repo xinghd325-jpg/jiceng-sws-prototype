@@ -1783,6 +1783,60 @@
       color: rgba(0,0,0,0.35);
       background-color: #f5f5f5;
     }
+    .org-dd-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+    }
+    .org-dd-btn i { color: rgba(0,0,0,0.35); font-size: 16px; flex-shrink: 0; }
+    .org-filter-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .org-filter-sheet-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+    .org-filter-sheet-panel {
+      position: relative;
+      max-height: 62%;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .org-filter-sheet-title {
+      padding: 14px 16px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #F0F3F7;
+    }
+    .org-filter-sheet-list {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+    }
+    .org-filter-sheet-item {
+      padding: 13px 16px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .org-filter-sheet-item.active {
+      color: #1677FF;
+      font-weight: 600;
+    }
+    .org-filter-sheet-item:active { background: #f5f8fc; }
     /* 分段 Tab：进行中 / 已结束 等二元状态 */
     .list-tabs {
       margin: 10px 12px 0;
@@ -5886,32 +5940,32 @@
       if (!fields.length) return "";
 
       function fieldHtml(item, full) {
-        var html =
+        var opts = [{ id: "all", name: "全部" + item.label }].concat(
+          (item.items || []).map(function (o) {
+            return { id: o.id, name: o.name };
+          })
+        );
+        var activeName = item.label;
+        opts.forEach(function (o) {
+          if (String(o.id) === String(item.active || "all")) activeName = o.name;
+        });
+        return (
           '<div class="org-cascade-field' +
           (full ? " full" : "") +
           '">' +
-          '<select class="org-cascade-select" data-affairs-org="' +
+          '<button type="button" class="org-cascade-select org-dd-btn" data-affairs-org="' +
           escapeHtml(item.field) +
           '" data-list-route="' +
           escapeHtml(route) +
-          '">' +
-          '<option value="all"' +
-          (item.active === "all" ? " selected" : "") +
-          ">请选择" +
+          '" data-org-label="' +
           escapeHtml(item.label) +
-          "</option>";
-        item.items.forEach(function (o) {
-          html +=
-            '<option value="' +
-            escapeHtml(o.id) +
-            '"' +
-            (item.active === o.id ? " selected" : "") +
-            ">" +
-            escapeHtml(o.name) +
-            "</option>";
-        });
-        html += "</select></div>";
-        return html;
+          '" data-org-options="' +
+          escapeHtml(JSON.stringify(opts)) +
+          '">' +
+          "<span>" +
+          escapeHtml(activeName) +
+          '</span><i class="ri-arrow-down-s-line"></i></button></div>'
+        );
       }
 
       // 两个一行；奇数个时最后一个占满一行
@@ -6523,7 +6577,7 @@
           metaHtml:
             statusTag(st[0], st[1]) +
             "<span>" +
-            escapeHtml(formatDate(t.publishAt || t.createdAt)) +
+            escapeHtml((t.orgName || "") + " · " + formatDate(t.publishAt || t.createdAt)) +
             "</span>",
         });
       });
@@ -8109,6 +8163,95 @@
       return '<div class="home-wrap home-layout-A">' + body + "</div>";
     }
 
+    function applyOrgCascadeValue(route, field, val) {
+      route = route || "home/affairs";
+      field = field || "";
+      val = val || "all";
+      if (!field) return;
+      h5UiState[route] = h5UiState[route] || {};
+      h5UiState[route][field] = val;
+      if (field === "district") {
+        h5UiState[route].town = "all";
+        h5UiState[route].village = "all";
+      } else if (field === "town") {
+        h5UiState[route].village = "all";
+        if (val !== "all") {
+          var t = getOrg(val);
+          if (t && t.parentId) h5UiState[route].district = t.parentId;
+        }
+      } else if (field === "village") {
+        if (val !== "all") {
+          var v = getOrg(val);
+          if (v && v.parentId) {
+            h5UiState[route].town = v.parentId;
+            var t2 = getOrg(v.parentId);
+            if (t2 && t2.parentId) h5UiState[route].district = t2.parentId;
+          }
+        }
+      }
+      var sess = getH5Session() || {};
+      h5UiState[route]._syncedOrgId = sess.orgId || "";
+      renderH5Shell();
+    }
+
+    function closeOrgFilterSheet() {
+      var phone = document.querySelector(".phone");
+      if (!phone) return;
+      var sheet = phone.querySelector(".org-filter-sheet");
+      if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
+    }
+
+    function openOrgFilterSheet(btn) {
+      closeOrgFilterSheet();
+      var phone = document.querySelector(".phone");
+      if (!phone || !btn) return;
+      var route = btn.getAttribute("data-list-route") || "home/affairs";
+      var field = btn.getAttribute("data-affairs-org");
+      var label = btn.getAttribute("data-org-label") || "组织";
+      var opts = [];
+      try {
+        opts = JSON.parse(btn.getAttribute("data-org-options") || "[]") || [];
+      } catch (err) {
+        opts = [];
+      }
+      var st = h5UiState[route] || {};
+      var current = st[field] || "all";
+      var sheet = document.createElement("div");
+      sheet.className = "org-filter-sheet";
+      var html =
+        '<div class="org-filter-sheet-mask"></div>' +
+        '<div class="org-filter-sheet-panel">' +
+        '<div class="org-filter-sheet-title">选择' +
+        escapeHtml(label) +
+        "</div>" +
+        '<div class="org-filter-sheet-list">';
+      opts.forEach(function (o) {
+        var active = String(o.id) === String(current);
+        html +=
+          '<div class="org-filter-sheet-item' +
+          (active ? " active" : "") +
+          '" data-org-opt="' +
+          escapeHtml(o.id) +
+          '"><span>' +
+          escapeHtml(o.name) +
+          "</span>" +
+          (active ? '<i class="ri-check-line"></i>' : "") +
+          "</div>";
+      });
+      html += "</div></div>";
+      sheet.innerHTML = html;
+      sheet.querySelector(".org-filter-sheet-mask").addEventListener("click", closeOrgFilterSheet);
+      sheet.querySelectorAll("[data-org-opt]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeOrgFilterSheet();
+          applyOrgCascadeValue(route, field, el.getAttribute("data-org-opt") || "all");
+        });
+      });
+      phone.appendChild(sheet);
+    }
+
     function bindHomeStyleChips(root) {
       if (!root) return;
       var orgBtn = root.querySelector("#home-org-select");
@@ -8610,40 +8753,12 @@
             renderH5Shell();
           });
         });
-        // 三务公开：区县/乡镇/村社 下拉三级联动
-        body.querySelectorAll("select[data-affairs-org]").forEach(function (sel) {
-          sel.addEventListener("change", function () {
-            var route = sel.getAttribute("data-list-route") || "home/affairs";
-            var field = sel.getAttribute("data-affairs-org");
-            var val = sel.value || "all";
-            if (!field) return;
-            h5UiState[route] = h5UiState[route] || {};
-            h5UiState[route][field] = val;
-            if (field === "district") {
-              h5UiState[route].town = "all";
-              h5UiState[route].village = "all";
-            } else if (field === "town") {
-              h5UiState[route].village = "all";
-              // 选中乡镇时自动补全区县
-              if (val !== "all") {
-                var t = getOrg(val);
-                if (t && t.parentId) h5UiState[route].district = t.parentId;
-              }
-            } else if (field === "village") {
-              if (val !== "all") {
-                var v = getOrg(val);
-                if (v && v.parentId) {
-                  h5UiState[route].town = v.parentId;
-                  var t2 = getOrg(v.parentId);
-                  if (t2 && t2.parentId) h5UiState[route].district = t2.parentId;
-                }
-              }
-            }
-            // 标记已手动调整，仍保留当前 session 关联键
-            var sess = getH5Session() || {};
-            h5UiState[route]._syncedOrgId = sess.orgId || "";
-            renderH5Shell();
-          });
+        body.addEventListener("click", function (e) {
+          var btn = e.target.closest && e.target.closest(".org-dd-btn");
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openOrgFilterSheet(btn);
         });
       }
 
