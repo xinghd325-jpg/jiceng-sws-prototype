@@ -2194,7 +2194,7 @@
   <script>
     /* ========== Seed + Storage ========== */
     // 版本号：年后两位+月日+字母（a/b/c…）；页眉左上角展示，便于核对是否为最新文件
-    const DEMO_BUILD = "261126f";
+    const DEMO_BUILD = "261130b";
     const STORE_PREFIX = "sws_v1_";
     const KEYS = {
       meta: STORE_PREFIX + "meta",
@@ -2452,8 +2452,8 @@
           content: "为丰富居民文体生活、增进邻里感情，城西街道定于8月20日上午在城西市民健身广场举办“邻里节”趣味运动会。\n\n项目设置：家庭接力跑、拔河、套圈、亲子二人三足等。参赛对象为辖区常住居民，每社区可组队2—3支，每队不超过10人。\n\n报名时间：即日起至8月15日；报名方式：通过本平台“活动报名”提交，或到所在社区党群服务中心登记。活动当天请穿着运动鞋，自备饮用水。如遇强降雨将改期并另行通知。",
           orgId: "org_cx", orgLevel: "town", orgName: "城西街道", deptId: "dept_center", deptName: "综合信息指挥室", status: "published", scopeType: "all_children",
           scopeOrgIds: ["org_cx", "org_xf", "org_mf"],
-          signupStart: atDayISO(-20), signupEnd: atDayISO(40, 23, 59, 59),
-          startAt: atDayISO(14, 8, 0, 0), endAt: atDayISO(14, 12, 0, 0),
+          signupStart: atDayISO(-20), signupEnd: atDayISO(180, 23, 59, 59),
+          startAt: atDayISO(-3, 8, 0, 0), endAt: atDayISO(180, 18, 0, 0),
           place: "金华市婺城区城西市民健身广场", maxSignups: 100,
           formFields: [{ id: "userName", type: "text", label: "姓名", required: true }, { id: "phone", type: "phone", label: "手机号", required: true }, { id: "community", type: "text", label: "所在小区", required: false }, { id: "remark", type: "textarea", label: "备注", required: false }],
           createdAt: t, updatedAt: t, createdBy: "中心管理员", publishAt: t
@@ -2464,8 +2464,8 @@
           content: "幸福社区联合党员志愿者队，开展“洁美家园”志愿清扫活动。主要清理楼道小广告、绿化带白色垃圾、非机动车乱停放区域。\n\n集合时间：7月26日上午8:00；集合地点：幸福社区党群服务中心门口。请自备手套与遮阳帽，社区统一提供垃圾袋与工具。欢迎18周岁以上居民报名参加。",
           orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published", scopeType: "org",
           scopeOrgIds: ["org_xf"],
-          signupStart: atDayISO(-10), signupEnd: atDayISO(20, 23, 59, 59),
-          startAt: atDayISO(7, 8, 0, 0), endAt: atDayISO(7, 11, 0, 0),
+          signupStart: atDayISO(-10), signupEnd: atDayISO(180, 23, 59, 59),
+          startAt: atDayISO(-2, 8, 0, 0), endAt: atDayISO(180, 18, 0, 0),
           place: "幸福社区党群服务中心门口（宾虹西路128号）", maxSignups: 30,
           createdAt: t2, updatedAt: t2, createdBy: "社区管理员", publishAt: t2
         },
@@ -2475,8 +2475,8 @@
           content: "民丰社区图书室联合街道社会工作服务站，举办亲子阅读分享会。活动包含：绘本导读、亲子共读、自制书签手工。\n\n对象：3—8岁儿童及家长，限20组家庭。请自备一本儿童读物用于分享。活动结束后可领取“阅读积分”，累计可兑换文具礼品。",
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published", scopeType: "org",
           scopeOrgIds: ["org_mf"],
-          signupStart: atDayISO(-8), signupEnd: atDayISO(15, 23, 59, 59),
-          startAt: atDayISO(10, 14, 0, 0), endAt: atDayISO(10, 16, 0, 0),
+          signupStart: atDayISO(-8), signupEnd: atDayISO(180, 23, 59, 59),
+          startAt: atDayISO(-1, 14, 0, 0), endAt: atDayISO(180, 18, 0, 0),
           place: "民丰社区图书室（丹溪路218号二楼）", maxSignups: 20,
           createdAt: t, updatedAt: t3, createdBy: "社区管理员", publishAt: t
         },
@@ -2485,8 +2485,8 @@
           content: "由婺城区红十字会与区社会工作服务中心联合举办，面向全区居民普及心肺复苏（CPR）与止血包扎知识，并现场演示AED使用。\n\n时间：8月5日 9:00—11:00；地点：婺城区文化馆报告厅（婺城中路100号）。完成全程学习的居民可领取急救知识手册。请提前10分钟入场。",
           orgId: "org_wc", orgLevel: "district", orgName: "婺城区", deptId: "dept_wc_sw", deptName: "社会工作服务中心", status: "published", scopeType: "all_children",
           scopeOrgIds: [],
-          signupStart: atDayISO(-7), signupEnd: atDayISO(25, 23, 59, 59),
-          startAt: atDayISO(12, 9, 0, 0), endAt: atDayISO(12, 11, 0, 0),
+          signupStart: atDayISO(-7), signupEnd: atDayISO(180, 23, 59, 59),
+          startAt: atDayISO(-4, 9, 0, 0), endAt: atDayISO(180, 18, 0, 0),
           place: "婺城区文化馆报告厅", maxSignups: 80,
           createdAt: t3, updatedAt: t3, createdBy: "区管理员", publishAt: t3
         },
@@ -2522,6 +2522,18 @@
           startAt: "2026-05-30T09:00:00.000Z", endAt: "2026-05-30T12:00:00.000Z",
           place: "幸福社区食堂", maxSignups: 40,
           createdAt: t, updatedAt: t, createdBy: "社区管理员", publishAt: t
+        },
+        {
+          id: "act_008",
+          title: "幸福社区冬季消防演练",
+          content: "为提升居民应急逃生能力，幸福社区联合消防救援站开展冬季消防演练。内容包括：火场逃生、灭火器使用、消防通道清查。\n\n对象：本社区常住居民。请穿着便于活动的衣物，按工作人员指引参加。默认演示账号尚未报名，可完整走通报名流程。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published", scopeType: "org",
+          scopeOrgIds: ["org_xf"],
+          onlineSignup: true,
+          signupStart: atDayISO(-15), signupEnd: atDayISO(180, 23, 59, 59),
+          startAt: atDayISO(-5, 9, 0, 0), endAt: atDayISO(180, 18, 0, 0),
+          place: "幸福社区党群服务中心广场", maxSignups: 50,
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
         },
       ];
 
@@ -2674,7 +2686,7 @@
           orgId: "org_cx", orgLevel: "town", orgName: "城西街道", deptId: "dept_center", deptName: "综合信息指挥室", status: "published", scopeType: "all_children",
           opinionType: "民生建议",
           scopeOrgIds: ["org_cx", "org_xf", "org_mf"],
-          startAt: atDayISO(-30), endAt: atDayISO(90, 23, 59, 59),
+          startAt: atDayISO(-30), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t, updatedAt: t, createdBy: "中心管理员", publishAt: t
         },
         {
@@ -2684,7 +2696,7 @@
           orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published", scopeType: "org",
           opinionType: "民生建议",
           scopeOrgIds: ["org_xf"],
-          startAt: atDayISO(-20), endAt: atDayISO(60, 23, 59, 59),
+          startAt: atDayISO(-20), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t2, updatedAt: t2, createdBy: "社区管理员", publishAt: t2
         },
         { id: "cmp_003",
@@ -2702,7 +2714,7 @@
           orgId: "org_cx", orgLevel: "town", orgName: "城西街道", deptId: "dept_sh", deptName: "社会事务办", status: "unpublished", scopeType: "all_children",
           opinionType: "环境改善",
           scopeOrgIds: ["org_cx", "org_xf", "org_mf"],
-          startAt: atDayISO(5), endAt: atDayISO(35, 23, 59, 59),
+          startAt: atDayISO(5), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t4, updatedAt: t4, createdBy: "社会事务办", publishAt: atDayISO(3)
         },
         {
@@ -2712,7 +2724,7 @@
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published", scopeType: "org",
           opinionType: "民生建议",
           scopeOrgIds: ["org_mf"],
-          startAt: atDayISO(-15), endAt: atDayISO(45, 23, 59, 59),
+          startAt: atDayISO(-15), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t3, updatedAt: t3, createdBy: "社区管理员", publishAt: t3
         },
         { id: "cmp_006",
@@ -2748,7 +2760,7 @@
             { id: "q1", type: "score", label: "对街道整体公共服务是否满意（1-5分）" },
             { id: "q2", type: "text", label: "您最希望街道优先改进的一项工作是什么？" }
           ],
-          startAt: atDayISO(-30), endAt: atDayISO(90, 23, 59, 59),
+          startAt: atDayISO(-30), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t, updatedAt: t, createdBy: "中心管理员", publishAt: t
         },
         {
@@ -2762,7 +2774,7 @@
             { id: "q1", type: "score", label: "保洁质量（1-5分）" },
             { id: "q2", type: "score", label: "安保与秩序维护（1-5分）" }
           ],
-          startAt: atDayISO(-20), endAt: atDayISO(60, 23, 59, 59),
+          startAt: atDayISO(-20), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t2, updatedAt: t2, createdBy: "社区管理员", publishAt: t2
         },
         { id: "srv_003",
@@ -2783,7 +2795,7 @@
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published", scopeType: "org",
           scopeOrgIds: ["org_mf"],
           questions: [{ id: "q1", type: "score", label: "对环境整洁度的满意度（1-5分）" }],
-          startAt: atDayISO(-15), endAt: atDayISO(45, 23, 59, 59),
+          startAt: atDayISO(-15), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t3, updatedAt: t3, createdBy: "社区管理员", publishAt: t3
         },
         { id: "srv_005",
@@ -2796,7 +2808,7 @@
             { id: "q1", type: "score", label: "对本次反诈宣传的满意度（1-5分）" },
             { id: "q2", type: "text", label: "您的收获或建议" }
           ],
-          startAt: atDayISO(5), endAt: atDayISO(35, 23, 59, 59),
+          startAt: atDayISO(5), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t4, updatedAt: t4, createdBy: "社会事务办", publishAt: atDayISO(3)
         },
         { id: "srv_006",
@@ -2820,7 +2832,7 @@
             { id: "q2", type: "score", label: "诉求响应与问题解决（1-5分）" },
             { id: "q3", type: "text", label: "您对网格工作还有哪些意见建议？" }
           ],
-          startAt: atDayISO(-25), endAt: atDayISO(70, 23, 59, 59),
+          startAt: atDayISO(-25), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t2, updatedAt: t2, createdBy: "中心管理员", publishAt: t2
         },
         {
@@ -2834,7 +2846,7 @@
             { id: "q1", type: "score", label: "信息公开与沟通（1-5分）" },
             { id: "q2", type: "score", label: "公共事务办理效率（1-5分）" }
           ],
-          startAt: atDayISO(-10), endAt: atDayISO(50, 23, 59, 59),
+          startAt: atDayISO(-10), endAt: atDayISO(180, 23, 59, 59),
           createdAt: t3, updatedAt: t3, createdBy: "社区管理员", publishAt: t3
         },
         { id: "srv_009",
@@ -2849,6 +2861,35 @@
           ],
           startAt: "2026-03-01T00:00:00.000Z", endAt: "2026-04-30T23:59:59.000Z",
           createdAt: t, updatedAt: t2, createdBy: "区管理员", publishAt: t, offlineAt: t2
+        },
+        {
+          id: "srv_010",
+          title: "幸福社区便民服务满意度测评",
+          type: "satisfaction",
+          desc: "请对本社区代办服务、助餐、活动组织、环境卫生等进行评价。默认演示账号尚未作答，可完整走通测评流程。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published", scopeType: "org",
+          scopeOrgIds: ["org_xf"],
+          questions: [
+            { id: "q1", type: "score", label: "对社区便民服务是否满意（1-5分）" },
+            { id: "q2", type: "text", label: "您最希望社区改进的一项工作是什么？" }
+          ],
+          startAt: atDayISO(-10), endAt: atDayISO(180, 23, 59, 59),
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
+        },
+        {
+          id: "srv_011",
+          title: "幸福社区网格服务民主评议",
+          type: "review",
+          desc: "请对网格员入户走访、诉求响应、政策宣传进行评议。默认演示账号尚未作答，可完整走通评议流程。",
+          orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published", scopeType: "org",
+          scopeOrgIds: ["org_xf"],
+          questions: [
+            { id: "q1", type: "score", label: "入户走访与联系群众（1-5分）" },
+            { id: "q2", type: "score", label: "诉求响应与问题解决（1-5分）" },
+            { id: "q3", type: "text", label: "您对网格工作还有哪些意见建议？" }
+          ],
+          startAt: atDayISO(-8), endAt: atDayISO(180, 23, 59, 59),
+          createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
         },
       ];
 
@@ -2873,8 +2914,8 @@
           content: "背景：幸福社区北侧闲置空地约600平方米，长期被临时停车占用，消防通道不畅。\n\n方案：拟施划规范停车位约28个，设置出入口限速与禁停标识，并预留消防回车场地。建设费用拟由小区公共收益与街道补贴共同承担。\n\n请业主充分讨论后进行表决。表决截止后公示结果。",
           orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
           options: [{ id: "opt_a", label: "同意按方案改建" }, { id: "opt_b", label: "不同意改建" }, { id: "opt_c", label: "改选其他位置改建" }],
-          startAt: atDayISO(-5), endAt: atDayISO(30, 23, 59, 59),
-          discussStart: atDayISO(-5), voteStart: atDayISO(-5), voteEnd: atDayISO(30, 23, 59, 59),
+          startAt: atDayISO(-5), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-5), voteStart: atDayISO(-5), voteEnd: atDayISO(180, 23, 59, 59),
           resultPublic: true,
           createdAt: t2, updatedAt: t3, createdBy: "社区管理员", publishAt: t2
         },
@@ -2885,8 +2926,8 @@
           content: "民丰小游园部分健身器材已使用超过8年，存在锈蚀与松动。社区拟申请更新专项资金，请居民就更新范围、优先级发表意见。",
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published",
           options: [],
-          startAt: atDayISO(-10), endAt: atDayISO(40, 23, 59, 59),
-          discussStart: atDayISO(-10), voteStart: null, voteEnd: atDayISO(40, 23, 59, 59),
+          startAt: atDayISO(-10), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-10), voteStart: null, voteEnd: atDayISO(180, 23, 59, 59),
           createdAt: t3, updatedAt: t3, createdBy: "社区管理员", publishAt: t3
         },
         {
@@ -2908,8 +2949,8 @@
           content: "绿化提升草案，定时上架后供居民表决。",
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "unpublished",
           options: [{ id: "opt_a", label: "方案一" }, { id: "opt_b", label: "方案二" }],
-          startAt: atDayISO(3), endAt: atDayISO(33, 23, 59, 59),
-          discussStart: atDayISO(3), voteStart: atDayISO(3), voteEnd: atDayISO(33, 23, 59, 59),
+          startAt: atDayISO(3), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(3), voteStart: atDayISO(3), voteEnd: atDayISO(180, 23, 59, 59),
           createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: atDayISO(3)
         },
         {
@@ -2919,8 +2960,8 @@
           content: "部分楼栋反映阳台晾晒影响采光与观瞻，亦有高空坠物风险。社区拟在楼栋间空地设置公共晾晒区，请居民讨论是否设置及管理方式。",
           orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
           options: [],
-          startAt: atDayISO(-7), endAt: atDayISO(35, 23, 59, 59),
-          discussStart: atDayISO(-7), voteStart: null, voteEnd: atDayISO(35, 23, 59, 59),
+          startAt: atDayISO(-7), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-7), voteStart: null, voteEnd: atDayISO(180, 23, 59, 59),
           createdAt: t4, updatedAt: t4, createdBy: "社区管理员", publishAt: t4
         },
         {
@@ -2942,8 +2983,8 @@
           content: "背景：1号、3号楼部分业主提出加装电梯诉求，已完成结构安全评估与初步方案公示。\n\n方案要点：外挂钢结构电梯，费用由受益业主分摊，低层业主可协商减免。\n\n现进入表决。请业主点击选项完成一人一票表决（演示账号尚未投票，便于走通表决流程）。",
           orgId: "org_xf", orgLevel: "village", orgName: "幸福社区", status: "published",
           options: [{ id: "opt_a", label: "同意加装" }, { id: "opt_b", label: "不同意加装" }, { id: "opt_c", label: "弃权" }],
-          startAt: atDayISO(-1), endAt: atDayISO(45, 23, 59, 59),
-          discussStart: atDayISO(-1), voteStart: atDayISO(-1), voteEnd: atDayISO(45, 23, 59, 59),
+          startAt: atDayISO(-1), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-1), voteStart: atDayISO(-1), voteEnd: atDayISO(180, 23, 59, 59),
           resultPublic: false,
           createdAt: t3, updatedAt: t4, createdBy: "社区管理员", publishAt: t3
         },
@@ -2954,8 +2995,8 @@
           content: "部分居民反映冬季下班回家路段偏暗。社区拟将主干道路灯关闭时间由 22:00 延至 23:00，增加电费由公共收益列支。现请居民表决。本议题暂无票数，便于演示表决流程。",
           orgId: "org_mf", orgLevel: "village", orgName: "民丰社区", status: "published",
           options: [{ id: "opt_a", label: "同意延时至23点" }, { id: "opt_b", label: "维持现状" }, { id: "opt_c", label: "弃权" }],
-          startAt: atDayISO(-2), endAt: atDayISO(35, 23, 59, 59),
-          discussStart: atDayISO(-2), voteStart: atDayISO(-2), voteEnd: atDayISO(35, 23, 59, 59),
+          startAt: atDayISO(-2), endAt: atDayISO(180, 23, 59, 59),
+          discussStart: atDayISO(-2), voteStart: atDayISO(-2), voteEnd: atDayISO(180, 23, 59, 59),
           resultPublic: false,
           createdAt: t3, updatedAt: t4, createdBy: "社区管理员", publishAt: t3
         },
@@ -3714,7 +3755,7 @@
 
     function ensureSeed(forceReset) {
       const meta = storageGet(KEYS.meta);
-      if (forceReset || !meta || meta.version !== 44) {
+      if (forceReset || !meta || meta.version !== 45) {
         const seed = buildSeed();
         // Explicit mapping: seed property → KEYS storage key
         storageSet(KEYS.orgs, seed.orgs);
@@ -3747,7 +3788,7 @@
         storageSet(KEYS.baseConsult, seed.baseConsult);
         storageSet(KEYS.baseLists, seed.baseLists);
         storageSet(KEYS.baseTeams, seed.baseTeams);
-        storageSet(KEYS.meta, { version: 44, seededAt: nowISO() });
+        storageSet(KEYS.meta, { version: 45, seededAt: nowISO() });
         storageSet(KEYS.pcSession, {
           orgId: "org_city",
           userName: "市级管理员",
@@ -4583,10 +4624,18 @@
       // 本级及下级可管理
       return isAncestorOrg(session.orgId, record.orgId);
     }
+    function isVillageSession() {
+      return getSessionOrgContext().orgLevel === "village";
+    }
 
     function scopeMatchesUser(record, sessionOrgId, path) {
-      // 统一默认发布范围：本级及下级可见（发布方为本级或上级）
-      return (path || []).includes(record.orgId);
+      if (!record || !record.orgId) return false;
+      if ((path || []).indexOf(record.orgId) >= 0) return true;
+      var recOrg = getOrg(record.orgId);
+      if (recOrg && recOrg.level === "village" && sessionOrgId) {
+        return isAncestorOrg(sessionOrgId, record.orgId);
+      }
+      return false;
     }
 
     /** 仅内容发布模块：写入统一默认发布范围 */
@@ -7225,9 +7274,16 @@
       if (!container || !config) return;
       const title = config.title || "";
       const storeKey = config.storeKey;
-      const allowCreate = config.allowCreate !== false;
+      const villageOperateOnly = config.villageOperateOnly === true;
+      const allowCreate =
+        config.allowCreate !== false && (!villageOperateOnly || isVillageSession());
       const allowEdit = config.allowEdit !== false;
       const allowDelete = config.allowDelete !== false;
+      function canOperate(row) {
+        if (villageOperateOnly && !isVillageSession()) return false;
+        return canManage(row);
+      }
+      const villageOperateHint = "仅村社可新增、编辑、上下架、删除，上级组织仅可查看";
       const levelColumn = config.levelColumn !== false;
       const orgColumnTitle = config.orgColumnTitle || "所属组织";
       // 筛选项文案可与列表列不同（如列表「发布部门」、筛选仍为「发布组织」）
@@ -7649,6 +7705,10 @@
           bodyHtml: bodyHtml,
           onSubmit: function () {
             if (isView) return true;
+            if (villageOperateOnly && !isVillageSession()) {
+              toast(villageOperateHint, "warning");
+              return false;
+            }
             const panel = document.getElementById("sws-drawer");
             if (!panel) return false;
             const values = readFormValues(panel, useFields);
@@ -7749,8 +7809,8 @@
       }
 
       function setStatus(row, nextStatus) {
-        if (!canManage(row)) {
-          toast("仅可操作本级及下级数据", "warning");
+        if (!canOperate(row)) {
+          toast(villageOperateOnly ? villageOperateHint : "仅可操作本级及下级数据", "warning");
           return;
         }
         const now = nowISO();
@@ -7808,8 +7868,8 @@
       }
 
       function doDelete(row) {
-        if (!canManage(row)) {
-          toast("仅可操作本级及下级数据", "warning");
+        if (!canOperate(row)) {
+          toast(villageOperateOnly ? villageOperateHint : "仅可操作本级及下级数据", "warning");
           return;
         }
         if (
@@ -7840,7 +7900,7 @@
             },
           },
         ];
-        if (canManage(row)) {
+        if (canOperate(row)) {
           const st = schedulePublish
             ? normalizeContentStatus(row.status, row)
             : row.status;
@@ -8338,11 +8398,13 @@
       Pages["affair-list"] = function (container) {
         mountCrudPage(container, {
           title: "三务公开管理",
+          subtitle: "仅村社可新增、编辑、上下架、删除；乡镇、区县、市仅可查看",
           orgColumnTitle: "发布部门",
           orgFilterTitle: "发布组织",
           storeKey: KEYS.affairs,
           idPrefix: "afr",
           schedulePublish: true,
+          villageOperateOnly: true,
           filters: [
             { key: "title", label: "标题", placeholder: "标题关键词" },
             {
@@ -9477,11 +9539,13 @@
       Pages["topic-list"] = function (container) {
         mountCrudPage(container, {
           title: "议题管理",
+          subtitle: "仅村社可新增、编辑、上下架、删除；乡镇、区县、市仅可查看",
           orgColumnTitle: "发布部门",
           orgFilterTitle: "发布组织",
           storeKey: KEYS.topics,
           idPrefix: "top",
           schedulePublish: true,
+          villageOperateOnly: true,
           filters: [
             { key: "title", label: "标题", placeholder: "议题标题" },
             {
@@ -9746,7 +9810,9 @@
         const start = topic.startAt || topic.discussStart || topic.voteStart;
         const end = topic.endAt || topic.voteEnd;
         const canReply =
-          canManage(topic) && (phase === "discussing" || phase === "voting");
+          canManage(topic) &&
+          isVillageSession() &&
+          (phase === "discussing" || phase === "voting");
         let comments = listTopicComments(topic.id);
 
         function buildBody() {
